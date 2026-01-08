@@ -16,7 +16,33 @@
 //Result: 3
 //Explanation: Index 3 is the smallest index such that arr[3] >= x.
 
+public static int lowerBound(int n, int[]arr, int target){
+
+    int ans = n;
+    int low = 0;
+    int end = arr.length-1;
+
+    while(start<=end){
+        int mid = (start+end)/2;
+        if(arr[mid]>=target){
+            ans = mid;
+            end = mid-1;
+        }
+        else{
+            low = mid+1;
+        }
+    }
+    return ans;
+}
+
 
 public static void main(String[] args) {
+
+    int n = 5;
+    int[] arr = [3,5,8,15,19];
+    int target = 9;
+
+    int ans = lowerBound(n,arr,target);
+    System.out.println("The Lower Bound value is:"+ ans);;
 
 }
